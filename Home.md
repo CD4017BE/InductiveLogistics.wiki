@@ -7,7 +7,7 @@ This is meant as an addition to the mod's in-game documentation. While the in-ga
     1. Item Buffers
     2. Fluid Tanks
 2. **Resource transport**
-    1. Basic Pipes
+    1. [Basic Pipes](https://github.com/CD4017BE/InductiveLogistics/wiki/Basic-Pipes)
     2. Advanced Universal Pipes
     3. Pipe Filters
 3. **Resource access**
