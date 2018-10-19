@@ -32,7 +32,7 @@ Extraction Pipes will try to pull resources out of connected inventories (tanks,
 
 Injection Pipes will try to insert their content into connected inventories and only the remainder that couldn't be inserted is passed on to the next pipe. They also restrict external access on their internal inventory to extracting resources only.
 
-The behavior of these two pipes can be enhanced by the use of Pipe Filters.
+The behavior of these two pipes can be enhanced by the use of [Pipe Filters](Pipe-Filters).
 
 Side note: The inventory access restriction on Extraction/Injection Pipes is ignored for sides that were set into [disconnected state](#pipe-connection-mechanics).
 
@@ -42,7 +42,7 @@ _Such pipe configurations can be very useful in some cases._
 ## Source and Destination Pipes
 Source and Destination Pipes don't actively interact with other inventories and are useful in cases where your machines are already capable of doing the extraction/insertion on their own.
 
-They can be equipped with Filters too, which will restrict what resources can be extracted/inserted on their internal inventory. And the Filter's holding mode can also be used on Destination Pipes to prevent certain resources from being moved on.
+They can be equipped with [Filters](Pipe-Filters) too, which will restrict what resources can be extracted/inserted on their internal inventory. And the Filter's [blocking mode](Pipe-Filters#blocking-mode) can also be used on Destination Pipes to prevent certain resources from being moved on.
 
 ~~Unlike Extraction/Injection Pipes, inventory access restrictions don't depend on disconnection state here.~~ _<- yet to be implemented_
 
