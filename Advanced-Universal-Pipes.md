@@ -1,4 +1,4 @@
-The **Advanced Universal Pipes** are much more expensive in terms of crafting resources than Basic Pipes but they also come with significant advantages:
+The **Advanced Universal Pipes** are much more expensive in terms of crafting resources than [Basic Pipes](Basic-Pipes) but they also come with significant advantages:
 - Resources move instantly from providing to receiving inventory without any internal buffering.
 - Locations and distances don't matter for them, multiple resources can move from anywhere to anywhere else within the same connected pipe network.
 - All 6 block faces of a pipe are configured (and filtered) independently, which makes them fit perfectly in tight spaces.
@@ -6,7 +6,7 @@ The **Advanced Universal Pipes** are much more expensive in terms of crafting re
 Other than with the Basic Pipes, there is only one `Advanced Universal Pipe` block that on its own only provides a structural base.  
 To make these actually move resources around, the different types of `Basic Pipes` need to be attached on the sides of connected `Advanced Universal Pipe` blocks (by right-click with the item in hand) to configure how they should interact with neighboring item or fluid inventories.
 
-There are two ways to establish resource transfer through Advanced Universal Pipes which are called [provider mode](#Provider-mode) and [retriever mode](#Retriever-mode) in the following.
+There are two ways to establish resource transfer through Advanced Universal Pipes which are called [provider mode](#provider-mode) and [retriever mode](#retriever-mode) in the following.
 
 Note: These modes won't interfere with a each other and can be used both at the same time on the same pipe network (each for both fluids and items).
 
@@ -25,11 +25,11 @@ If there are multiple `Source` connections, they are traversed in ascending [pri
 ## Connector priorities
 Passive connectors (`Source`, `Destination`) are assigned with priorities that control the order in which these are used by active connectors (`Extraction`, `Injection`), like described above. If multiple connectors have the same priority then their ordering is more less random.
 
-The priority of a connector is defined by the Pipe Filter attached to it, where connectors without a filter have priority 0.
+The priority of a connector is defined by the [Pipe Filter](Pipe-Filters) attached to it, where connectors without a filter have priority 0.
 Each Pipe Filter has a priority setting which you can set to any value in range -127 to +127.
 
 ## Advanced connector control
-Other than just assigning priorities, you can get even more control over which sources/destinations each extractor/injector should interact with, by making use of the Pipe Filter's blocking mode:
+Other than just assigning priorities, you can get even more control over which sources/destinations each extractor/injector should interact with, by making use of the Pipe Filter's [blocking mode](Pipe-Filters#blocking-mode):
 
 If the destinations/sources traversal comes across a filtered connector with blocking mode enabled and according to the filter the resource to be inserted/extracted should not pass on, then the traversal will stop at that connector and ignore any remaining connectors that haven't been visited yet.
 
