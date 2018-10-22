@@ -7,12 +7,7 @@
 ## Stack limits
 Normally items can stack up to 64 and some even only up to 16 (like Enderpearls) or 1 (tools, armor, etc.). However inside Item Buffers this _natural stack limit_ is ignored, instead all items will be stackable up to an inventory based stack limit than can be adjusted using the blue slider in the block's GUI.
 
-This value can be set to anything from 1 up to the storage tier specific maximum, which is (default config settings):
-- 64 for normal Buffers
-- 512 for advanced Buffers
-- 4096 for extreme Buffers
-- 32768 for ultimate Buffers
-
+This value can be set to anything from 1 up to the storage tier specific maximum (see [default config settings](#config-settings)):
 ## Slot configuration
 The slot count can be limited using the red slider in the GUI. This will make some slots in the inventory turn red.
 You can still interact manually with these slots, but they won't be accessible to machines anymore.
@@ -28,3 +23,16 @@ When the inventory is set back to unlocked, then slots containing zero stacks wi
 Like normal chests, also Item Buffers provide a signal to comparators that represents the fill state of the Buffer relative to its capacity. This signal becomes 0 **only** when the Buffer is completely empty and 15 **only** when its completely full.
 
 Note: Only the slots configured for `default access` are used in the the signal evaluation and the fill state is taken relative to the configured stack limit.
+
+# Config Settings
+The following properties can be tweaked via config:
+- `buffer_slots` is an array that specifies the **amount of slots** for each of the 16 Item Buffers, default is:
+    - 12 for **S**-variants
+    - 24 for **M**-variants
+    - 48 for **L**-variants
+    - 96 for **XL**-variants
+- `buffer_stack` is an array that specifies the **maximum stack limit** for each of the 16 Item Buffers, default is:
+    - 64 for **normal** Buffers
+    - 512 for **advanced** Buffers
+    - 4096 for **extreme** Buffers
+    - 32768 for **ultimate** Buffers
