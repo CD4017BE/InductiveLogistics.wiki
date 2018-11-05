@@ -1,11 +1,11 @@
 **Pipe Filters** can be attached to the different types of [Basic Pipes](Basic-Pipes) (except Transport Pipes) as well as to their corresponding connectors on [Advanced Universal Pipes](Advanced-Universal-Pipes). Item Pipe Filters are also used in the [Portable Inventory Remote Access](Portable-Inventory-Remote-Access).
 
 There are currently 5 different types of Pipe Filters that discriminate resources based on different properties:
-- basic `Pipe Item-Filter` checks whether an item matches with a list of specific items. _(Item Pipes only)_
-- basic `Pipe Fluid-Filter` checks whether an item matches with a list of specific fluids. _(Fluid Pipes only)_
+- basic [Pipe Item-Filter](#pipe-itemfluid-filter) checks whether an item matches with a list of specific items. _(Item Pipes only)_
+- basic [Pipe Fluid-Filter](#pipe-itemfluid-filter) checks whether an item matches with a list of specific fluids. _(Fluid Pipes only)_
 - `Pipe Item-Content-Filter` checks whether an item has a certain amount durability left or a certain amount energy or fluid stored inside. _(Item Pipes only)_
-- `Pipe Name/ID-Filter` checks whether a resource matches a certain name pattern. _(both Item & Fluid)_
-- `Pipe Quantity-Filter` provides special control over the amount of resource to be transfered. _(both Item & Fluid)_ 
+- [Pipe Name/ID-Filter](#pipe-nameid-filter) checks whether a resource matches a certain name pattern. _(both Item & Fluid)_
+- [Pipe Quantity-Filter](#pipe-quantity-filter) provides special control over the amount of resource to be transfered. _(both Item & Fluid)_ 
 
 All filters have some settings in common, that are: [redstone control](#redstone-control), [blocking mode](#blocking-mode) and [connector priority](Advanced-Universal-Pipes#connector-priorities).
 
@@ -32,8 +32,31 @@ In the `Pipe Fluid-Filter` this mode is enabled by setting the stock-keeping amo
 
 In the `Pipe Item-Filter` it is enabled by a dedicated button and it will then aim to hold each item stack a target inventory at the stack size of its corresponding item in the filter's compare set. Items that don't have a match in the filter's compare set, are either not let through at all in white-list mode or let through with unrestricted amount in black-list mode.
 
+# Pipe Name/ID-Filter
+The `Pipe Name/ID-Filter` sorts items and fluids by their name by comparing their name as it is displayed (assuming the server uses the same localization as your client) with the [regular expression](#regular-expressions) you specified in the filter. Depending on setting, your expression must either fully match the name or just be contained in it.
+
+## Resource ID mode
+The filter can be switched into resource-ID mode, in which in won't use the displayed name but instead a resource-ID that is build up for items as `<modId>:<itemId>`,  
+where `<modId>` is the id of the mod adding the item and `<itemId>` is the textual id the item is registered with (press `F3`+`H` to have these ids displayed in item tool-tips).  
+If the item has multiple variants that share the same id but distinguish via damage value (like coal/charcoal for ex.), then this construct is suffixed by `#<meta>` with `<meta>` being the "damage" value.
+
+For fluids this resource id is just the textual fluid id.
+
+This mode is mostly useful if you want to sort items by their mod: using for ex. `minecraft:.+` to match all vanilla items or `indlog:.+` for Inductive Logistics items (the suffix `:.+` ensures that we match against the mod id and not the item id).  
+This mode also has the advantage that it doesn't dependent on the localization that is used.
+
+## Regular Expressions
+For text matching the filter uses regular expressions as specified [here](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) under section `Summary of regular-expression constructs`. A more convenient short summary of what the individual control characters do, can be also found in the documentation tab of the filter's GUI.
+
+You don't need to bother about regular expressions in order to use the filter (as long as you're not accidentally using any of these control symbols), however the additional possibilities they offer are often quite useful as for example:  
+` Helm|Chestp|Legg|Boots` could be used to sort out all armor items (except leather because they are unfortunately named a bit different).
+
+## Config Settings
+The following properties can be tweaked via config:
+- `name_filter_chars` specifies the maximum length of the regular expression that can be entered into the text field, default is 24 characters. This indirectly limits the complexity of discriminations that could be performed with this filter.
+
 # Pipe Quantity-Filter
-Unlike the other filter types, the Quantity Filter does not discriminate resources but instead control the stack size in which resources are moved around.
+Unlike the other filter types, the Quantity Filter does not discriminate resources but instead controls the stack size in which resources are moved around.
 
 During extraction, first only resources are chosen that are available in high enough quantity to satisfy the specified stack size. Exactly the specified stack size of that resource is then extracted.  
 If however none of such resources can be found then either the resource with highest amount is extracted in exactly that amount or if the `enforce stack size` mode is enabled then nothing is extracted.
